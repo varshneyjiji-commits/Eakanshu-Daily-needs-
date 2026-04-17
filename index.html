@@ -190,6 +190,7 @@ function adminLogin() {
     if(prompt("PIN (2003):") === "2003") { showTab('admin'); renderAdmin(); }
 }
 
+    
 function renderAdmin() {
     document.getElementById('adminInv').innerHTML = inventory.map(i => `
         <div class="flex" style="border-bottom:1px solid #eee; padding:10px;">
