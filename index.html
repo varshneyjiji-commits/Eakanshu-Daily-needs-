@@ -1,235 +1,294 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eakanshu Pro Business OS - Fixed</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Eakanshu Daily Needs - Etah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-        :root { --blue: #2563eb; --yellow: #facc15; --bg: #f8fafc; --green: #22c55e; --red: #ef4444; --dark: #0f172a; }
-        body { font-family: 'Outfit', sans-serif; margin: 0; background: var(--bg); padding-bottom: 90px; }
+        :root { --primary: #2874f0; --secondary: #fb641b; --bg: #f1f3f6; --text: #212121; --green: #2e7d32; }
+        body { font-family: 'Outfit', sans-serif; margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+        header { background: var(--primary); color: white; padding: 15px; position: sticky; top: 0; z-index: 1000; }
+        .search-box { background: white; border-radius: 4px; display: flex; align-items: center; padding: 5px 10px; margin-top: 10px; }
+        .search-box input { border: none; width: 100%; outline: none; padding: 8px; font-size: 14px; color: #333; }
+        .container { padding: 10px; }
+        .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .p-card { background: white; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        .p-img { width: 90px; height: 90px; object-fit: contain; margin-bottom: 8px; border-radius: 5px; }
+        .p-name { font-size: 13px; font-weight: 600; text-align: center; height: 32px; overflow: hidden; }
+        .p-price { font-size: 15px; font-weight: 800; margin: 4px 0; color: #000; }
+        .qty-ctrl { display: flex; align-items: center; background: #f1f3f6; border-radius: 4px; width: 100%; margin-top: 8px; }
+        .qty-ctrl button { background: none; border: none; flex: 1; padding: 8px; font-weight: bold; cursor: pointer; color: var(--primary); }
+        .qty-ctrl span { flex: 1; text-align: center; font-weight: bold; font-size: 14px; }
+        .add-btn { background: var(--secondary); color: white; border: none; width: 100%; padding: 10px; border-radius: 4px; font-weight: bold; margin-top: 8px; cursor: pointer; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -2px 15px rgba(0,0,0,0.1); z-index: 1001; }
+        .nav-item { text-align: center; font-size: 11px; color: #666; cursor: pointer; position: relative; flex: 1; }
+        .badge { position: absolute; top: -8px; right: 25%; background: #ff3d00; color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: bold; }
+        .panel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; overflow-y: auto; padding-bottom: 100px; }
+        .panel-header { background: var(--primary); color: white; padding: 15px; display: flex; align-items: center; font-weight: bold; font-size: 18px; }
+        .cart-item { display: flex; padding: 15px; border-bottom: 1px solid #eee; align-items: center; }
+        .order-card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #ddd; }
         .hidden { display: none !important; }
-        .flex { display: flex; justify-content: space-between; align-items: center; }
-        header { background: var(--blue); color: #fff; padding: 20px; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 1000; }
-        .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px; }
-        .p-card { background: #fff; border-radius: 15px; overflow: hidden; border: 1px solid #e2e8f0; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .p-img { width: 100%; height: 110px; object-fit: contain; background: #fff; }
-        input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #cbd5e1; box-sizing: border-box; font-family: 'Outfit'; }
-        .btn { padding: 12px; border: none; border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; transition: 0.2s; }
-        .panel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; overflow: auto; padding: 20px; z-index: 2000; box-sizing: border-box; }
-        #cartBar { position: fixed; bottom: 20px; left: 5%; width: 90%; background: var(--dark); color: white; padding: 15px; border-radius: 15px; display: flex; justify-content: space-between; z-index: 1000; cursor: pointer; }
-        .loc-status { font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 10px; margin-top: 10px; display: inline-block; }
+        input[type="text"], input[type="number"], input[type="tel"] { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .upload-label { background: #e3f2fd; color: #1976d2; padding: 10px; display: block; text-align: center; border: 1px dashed #1976d2; border-radius: 6px; cursor: pointer; margin-top: 5px; font-size: 13px; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div id="homePage">
+<div id="page-home">
     <header>
-        <div class="flex">
-            <b style="font-size: 1.4rem;">EAKANSHU PRO</b>
-            <button onclick="adminLogin()" style="background:var(--yellow); border:none; padding:8px 15px; border-radius:8px; font-weight:bold;">ADMIN</button>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 800; font-size: 20px;">Eakanshu Daily Needs</span>
+            <button onclick="adminLogin()" style="background:#fff3e0; border: none; color: #e65100; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight:bold;">MANAGEMENT</button>
         </div>
-        <div id="locStatus" class="loc-status">📍 Detecting Location...</div>
-        <input id="custSearch" placeholder="Search Maggi, Milk..." onkeyup="renderItems()" style="margin-top:10px;">
-        <select id="catFilter" onchange="renderItems()">
-            <option value="All">All Categories</option>
-            <option>Snacks</option><option>Fast Food</option><option>Drinks</option><option>Groceries</option><option>Dairy</option>
-        </select>
+        <div class="search-box">
+            <input id="searchInput" placeholder="Search Maggi, Milk, Soap..." onkeyup="renderProducts()">
+        </div>
     </header>
-    <div id="productGrid" class="p-grid"></div>
-</div>
-
-<div id="cartBar" class="hidden" onclick="showTab('cart')">
-    <span id="cartCount">0 Items</span>
-    <span id="cartTotalBar">₹0 VIEW ➔</span>
-</div>
-
-<div id="cartPanel" class="panel">
-    <div class="flex"><h3>Your Cart</h3> <button onclick="showTab('home')">CLOSE</button></div>
-    <div id="distInfo" style="padding:10px; background:#e0f2fe; border-radius:10px; margin-bottom:10px; font-size:14px; color:#0369a1;">
-        Distance: <b id="distText">Detecting...</b>
+    <div class="container">
+        <div id="productGrid" class="p-grid"></div>
     </div>
-    <input id="cName" placeholder="Customer Name">
-    <input id="cMobile" placeholder="WhatsApp Number">
-    <div id="cartList" style="margin: 20px 0; border-top:1px solid #eee;"></div>
-    
-    <div style="background:var(--dark); color:white; padding:15px; border-radius:12px;">
-        <div class="flex"><span>Subtotal:</span><span id="subTotalDisp">₹0</span></div>
-        <div class="flex" style="font-size:0.9rem; color:#94a3b8;">
-            <span>Delivery (<span id="rateLabel">0</span>/km):</span><span id="delTotalDisp">₹0</span>
+</div>
+
+<div class="bottom-nav">
+    <div class="nav-item" onclick="switchPage('home')">🏠<br>Home</div>
+    <div class="nav-item" onclick="switchPage('cart')">🛒<br>Cart <span id="cartCountBadge" class="badge hidden">0</span></div>
+    <div class="nav-item" onclick="switchPage('admin')">📋<br>Orders</div>
+</div>
+
+<div id="page-cart" class="panel">
+    <div class="panel-header"><span onclick="switchPage('home')" style="margin-right:20px;">⬅</span> Checkout</div>
+    <div id="cartList"></div>
+    <div id="cartEmpty" style="text-align:center; padding:50px;" class="hidden">
+        <p>Aapka cart khali hai!</p>
+    </div>
+    <div id="cartFooter" class="container">
+        <div style="background:#fff; padding:15px; border: 1px solid #ddd; border-radius:8px;">
+            <input id="custName" type="text" placeholder="Apna Naam">
+            <input id="custPhone" type="tel" placeholder="WhatsApp Number">
+            <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; margin: 15px 0;">
+                <span>Total Amount:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="add-btn" style="background:var(--green); height:55px;" onclick="checkout()">✅ ORDER ON WHATSAPP</button>
         </div>
-        <hr style="opacity:0.2;">
-        <div class="flex" style="font-size:1.4rem; font-weight:bold;"><span>Total:</span><span>₹<span id="grandTotal">0</span></span></div>
     </div>
-    <button class="btn" onclick="placeOrder()" style="background:var(--green); color:white; margin-top:20px;">SEND ORDER ON WHATSAPP</button>
 </div>
 
-<div id="adminPanel" class="panel">
-    <div class="flex"><h3>Inventory</h3> <button onclick="showTab('home')">EXIT</button></div>
-    <div style="background:#f1f5f9; padding:15px; border-radius:12px;">
-        <input type="hidden" id="editId">
-        <input id="pName" placeholder="Product Name">
-        <select id="pCat"><option>Snacks</option><option>Fast Food</option><option>Drinks</option><option>Groceries</option><option>Dairy</option></select>
-        <input id="pSP" type="number" placeholder="Selling Price">
-        <input id="pStock" type="number" placeholder="Stock">
-        <button class="btn" onclick="saveItem()" style="background:var(--blue); color:white;">SAVE PRODUCT</button>
+<div id="page-admin" class="panel">
+    <div class="panel-header"><span onclick="switchPage('home')" style="margin-right:20px;">⬅</span> Admin Panel</div>
+    <div class="container">
+        <div style="display:flex; gap:10px; margin-bottom:15px;">
+            <button id="btn-ord" onclick="showAdminTab('reports')" style="flex:1; padding:12px; border:none; background:var(--primary); color:white; border-radius:5px; font-weight:bold;">Orders</button>
+            <button id="btn-stk" onclick="showAdminTab('stock')" style="flex:1; padding:12px; border:none; background:#e0e0e0; border-radius:5px; font-weight:bold;">Add/Edit Stock</button>
+        </div>
+        
+        <div id="admin-reports">
+            <div id="orderHistory"></div>
+        </div>
+
+        <div id="admin-stock" class="hidden">
+            <div style="background:#fff; padding:15px; border: 1px solid #ddd; border-radius:8px; margin-bottom:15px;">
+                <input id="admName" placeholder="Product Name">
+                <input id="admPrice" type="number" placeholder="Price (₹)">
+                <input id="admStock" type="number" placeholder="Stock Quantity">
+                
+                <label class="upload-label">
+                    📷 Click here to Upload Photo
+                    <input type="file" id="admFile" accept="image/*" onchange="handleImageUpload(event)" style="display:none;">
+                </label>
+                <div id="previewArea" style="margin-top:10px; text-align:center;"></div>
+                
+                <button class="add-btn" onclick="updateStock()" style="background:var(--primary);">Save Product</button>
+            </div>
+            <div id="adminInvList"></div>
+        </div>
     </div>
-    <div id="adminInv" style="margin-top:20px;"></div>
 </div>
 
 <script>
-// --- Configuration ---
-const SHOP_LAT = 27.1767; // Change this to your shop latitude
-const SHOP_LON = 78.0081; // Change this to your shop longitude
-const MY_WHATSAPP = "91XXXXXXXXXX"; // Change to your number with 91
-
-let inventory = JSON.parse(localStorage.getItem('eak_os_inv')) || [
-    {id:1, name:"Aloo Bhujia", cat:"Snacks", sp:45, stock:50, img:"https://m.media-amazon.com/images/I/81vR5I8-D1L._SL1500_.jpg"},
-    {id:2, name:"Coca Cola 500ml", cat:"Drinks", sp:40, stock:48, img:"https://m.media-amazon.com/images/I/51v8ny98SGL._SL1000_.jpg"}
-];
+const MY_PHONE = "918273085300"; 
+let products = JSON.parse(localStorage.getItem('eak_prod')) || [];
 let cart = [];
-let userDistance = 0;
+let orders = JSON.parse(localStorage.getItem('eak_orders')) || [];
+let currentBase64 = ""; // Photo store karne ke liye
 
-// --- Location Engine ---
-function getDistance(lat1, lon1, lat2, lon2) {
-    const R = 6371;
-    const dLat = (lat2-lat1) * Math.PI/180;
-    const dLon = (lon2-lon1) * Math.PI/180;
-    const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2) * Math.sin(dLon/2);
-    return (R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)))).toFixed(2);
-}
-
-function initLocation() {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(pos => {
-            userDistance = getDistance(SHOP_LAT, SHOP_LON, pos.coords.latitude, pos.coords.longitude);
-            document.getElementById('locStatus').innerText = `📍 Delivery Distance: ${userDistance} KM`;
-            document.getElementById('distText').innerText = userDistance + " KM";
-            updateBillUI();
-        }, () => {
-            document.getElementById('locStatus').innerText = "📍 Location Error (Using 1KM)";
-            userDistance = 1;
-            updateBillUI();
-        });
+function switchPage(p) {
+    document.getElementById('page-cart').style.display = (p === 'cart') ? 'block' : 'none';
+    document.getElementById('page-admin').style.display = (p === 'admin') ? 'block' : 'none';
+    if(p === 'admin') {
+        let pin = prompt("Admin PIN:");
+        if(pin !== "2003") { switchPage('home'); alert("PIN galat hai!"); }
+        else { renderAdminInv(); renderOrders(); }
     }
 }
 
-// --- Cart Logic ---
-function renderItems() {
-    let grid = document.getElementById('productGrid');
-    let term = document.getElementById('custSearch').value.toLowerCase();
-    let cat = document.getElementById('catFilter').value;
-    grid.innerHTML = '';
+// Image handling
+function handleImageUpload(event) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        currentBase64 = e.target.result;
+        document.getElementById('previewArea').innerHTML = `<img src="${currentBase64}" style="width:50px; border-radius:4px;">`;
+    };
+    reader.readAsDataURL(file);
+}
 
-    inventory.forEach(i => {
-        if ((cat === 'All' || i.cat === cat) && i.name.toLowerCase().includes(term)) {
-            let out = i.stock <= 0;
+function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    grid.innerHTML = '';
+    products.forEach(p => {
+        if(p.name.toLowerCase().includes(search)) {
+            const inCart = cart.find(c => c.id === p.id);
             grid.innerHTML += `
                 <div class="p-card">
-                    <img src="${i.img || 'https://via.placeholder.com/150'}" class="p-img">
-                    <div style="padding:10px;">
-                        <b style="font-size:13px;">${i.name}</b><br>
-                        <span style="color:var(--blue); font-weight:bold;">₹${i.sp}</span>
-                        <button class="btn" onclick="updateQty(${i.id}, 1)" style="background:var(--yellow); margin-top:8px;" ${out?'disabled':''}>
-                            ${out ? 'OUT' : 'ADD +'}
-                        </button>
-                    </div>
+                    <img src="${p.img || 'https://via.placeholder.com/100?text=No+Photo'}" class="p-img">
+                    <div class="p-name">${p.name}</div>
+                    <div class="p-price">₹${p.price}</div>
+                    <div style="font-size:11px; color:#666;">Stock: ${p.stock}</div>
+                    ${inCart ? `
+                        <div class="qty-ctrl">
+                            <button onclick="updateCartQty(${p.id}, -1)">-</button>
+                            <span>${inCart.qty}</span>
+                            <button onclick="updateCartQty(${p.id}, 1)">+</button>
+                        </div>
+                    ` : `
+                        <button class="add-btn" onclick="updateCartQty(${p.id}, 1)" ${p.stock <= 0 ? 'style="background:#ccc" disabled' : ''}>ADD</button>
+                    `}
                 </div>`;
         }
     });
 }
 
-function updateQty(id, chg) {
-    let item = inventory.find(i => i.id === id);
-    let c = cart.find(x => x.id === id);
-    if (c) {
-        c.qty += chg;
-        if (c.qty <= 0) cart = cart.filter(x => x.id !== id);
-    } else if (chg > 0) {
-        cart.push({...item, qty: 1});
+function updateCartQty(id, change) {
+    const p = products.find(prod => prod.id === id);
+    const cartItem = cart.find(c => c.id === id);
+    if(cartItem) {
+        cartItem.qty += change;
+        if(cartItem.qty <= 0) cart = cart.filter(c => c.id !== id);
+        if(cartItem.qty > p.stock) cartItem.qty = p.stock;
+    } else if(change > 0) {
+        cart.push({...p, qty: 1});
     }
-    updateBillUI();
+    renderProducts();
+    updateCartUI();
 }
 
-function updateBillUI() {
-    let sub = cart.reduce((s, i) => s + (i.sp * i.qty), 0);
+function updateCartUI() {
+    const list = document.getElementById('cartList');
+    const badge = document.getElementById('cartCountBadge');
+    const totalDisp = document.getElementById('cartTotal');
+    if(cart.length === 0) {
+        document.getElementById('cartEmpty').classList.remove('hidden');
+        document.getElementById('cartFooter').classList.add('hidden');
+        badge.classList.add('hidden');
+    } else {
+        document.getElementById('cartEmpty').classList.add('hidden');
+        document.getElementById('cartFooter').classList.remove('hidden');
+        badge.classList.remove('hidden');
+        badge.innerText = cart.length;
+    }
+    let total = 0;
+    list.innerHTML = cart.map(i => {
+        total += i.price * i.qty;
+        return `<div class="cart-item"><div style="flex:1"><b>${i.name}</b><br>₹${i.price} x ${i.qty}</div><b>₹${i.price * i.qty}</b></div>`;
+    }).join('');
+    totalDisp.innerText = "₹" + total;
+}
+
+function checkout() {
+    const name = document.getElementById('custName').value;
+    const phone = document.getElementById('custPhone').value;
+    if(!name || !phone) return alert("Details bharen!");
+    let orderId = "EAK-" + Date.now().toString().slice(-4);
+    orders.push({id: orderId, name, phone, items: [...cart], total: document.getElementById('cartTotal').innerText, status: 'PENDING', date: new Date().toLocaleString()});
+    localStorage.setItem('eak_orders', JSON.stringify(orders));
+
+    let msg = `*NEW ORDER: EAKANSHU DAILY NEEDS*%0AID: ${orderId}%0A*Name:* ${name}%0A------------------%0A`;
+    cart.forEach(i => { msg += `• ${i.name} (x${i.qty}) = ₹${i.price * i.qty}%0A`; });
+    msg += `------------------%0A*TOTAL: ${document.getElementById('cartTotal').innerText}*`;
     
-    // Automatic Pricing Slab
-    let rate = 20;
-    if (userDistance > 10) rate = 8;
-    else if (userDistance >= 5) rate = 12;
-    else if (userDistance >= 2) rate = 15;
-    
-    let delCharge = (sub >= 1100 || sub === 0) ? 0 : Math.round(userDistance * rate);
-    let total = sub + delCharge;
-
-    document.getElementById('cartBar').className = cart.length > 0 ? "" : "hidden";
-    document.getElementById('cartCount').innerText = cart.length + ' Items';
-    document.getElementById('cartTotalBar').innerText = '₹' + total;
-    document.getElementById('subTotalDisp').innerText = '₹' + sub;
-    document.getElementById('delTotalDisp').innerText = (sub >= 1100) ? 'FREE' : '₹' + delCharge;
-    document.getElementById('rateLabel').innerText = '₹' + rate;
-    document.getElementById('grandTotal').innerText = total;
-
-    document.getElementById('cartList').innerHTML = cart.map(i => `
-        <div class="flex" style="padding:10px 0; border-bottom:1px solid #eee;">
-            <span>${i.name} x${i.qty}</span>
-            <b>₹${i.sp * i.qty}</b>
-        </div>
-    `).join('');
+    window.location.href = `https://api.whatsapp.com/send?phone=${MY_PHONE}&text=${msg}`;
+    cart = []; updateCartUI(); renderProducts(); switchPage('home');
 }
 
-// --- Navigation & Admin ---
-function showTab(t) {
-    document.getElementById('homePage').style.display = (t==='home'?'block':'none');
-    document.getElementById('cartPanel').style.display = (t==='cart'?'block':'none');
-    document.getElementById('adminPanel').style.display = (t==='admin'?'block':'none');
+function updateStock() {
+    const name = document.getElementById('admName').value;
+    const price = +document.getElementById('admPrice').value;
+    const stock = +document.getElementById('admStock').value;
+    if(!name || !price) return alert("Puri jankari bharen!");
+
+    let p = products.find(prod => prod.name.toLowerCase() === name.toLowerCase());
+    if(p) {
+        p.price = price; p.stock = stock;
+        if(currentBase64) p.img = currentBase64; // Agar nayi photo hai toh update karo
+    } else {
+        products.push({id: Date.now(), name, price, stock, img: currentBase64});
+    }
+
+    localStorage.setItem('eak_prod', JSON.stringify(products));
+    currentBase64 = ""; document.getElementById('previewArea').innerHTML = "";
+    document.getElementById('admName').value = '';
+    document.getElementById('admPrice').value = '';
+    document.getElementById('admStock').value = '';
+    renderAdminInv(); renderProducts();
+    alert("Samaan save ho gaya!");
 }
 
-function adminLogin() {
-    if(prompt("PIN (2003):") === "2003") { showTab('admin'); renderAdmin(); }
+function renderAdminInv() {
+    document.getElementById('adminInvList').innerHTML = products.map(p => `
+        <div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid #eee; background:white; align-items:center;">
+            <div style="display:flex; align-items:center;">
+                <img src="${p.img || ''}" style="width:30px; height:30px; margin-right:10px;">
+                <span>${p.name} (₹${p.price})</span>
+            </div>
+            <button onclick="editInput('${p.name}', ${p.price}, ${p.stock})" style="color:blue; border:none; background:none;">Edit</button>
+        </div>`).join('');
 }
 
-    
-function renderAdmin() {
-    document.getElementById('adminInv').innerHTML = inventory.map(i => `
-        <div class="flex" style="border-bottom:1px solid #eee; padding:10px;">
-            <span>${i.name} (${i.stock})</span>
-            <button onclick="delItem(${i.id})" style="color:red; border:none; background:none;">X</button>
-        </div>
-    `).join('');
+function editInput(n,p,s) {
+    document.getElementById('admName').value = n;
+    document.getElementById('admPrice').value = p;
+    document.getElementById('admStock').value = s;
+    showAdminTab('stock');
 }
 
-function delItem(id) {
-    inventory = inventory.filter(i => i.id !== id);
-    localStorage.setItem('eak_os_inv', JSON.stringify(inventory));
-    renderAdmin(); renderItems();
+function renderOrders() {
+    document.getElementById('orderHistory').innerHTML = orders.slice().reverse().map(o => `
+        <div class="order-card">
+            <b>${o.name} (${o.phone})</b><br>
+            <div style="margin:5px 0; font-size:12px;">${o.items.map(i => `• ${i.name} x${i.qty}`).join('<br>')}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <b>${o.total}</b>
+                ${o.status === 'PENDING' ? 
+                    `<button onclick="completeOrder('${o.id}')" style="background:var(--green); color:white; border:none; padding:5px 10px; border-radius:4px;">DONE</button>` : 
+                    `<span style="color:green;">✓ Delivered</span>`}
+            </div>
+        </div>`).join('');
 }
 
-function saveItem() {
-    let name = document.getElementById('pName').value;
-    let sp = +document.getElementById('pSP').value;
-    let stock = +document.getElementById('pStock').value;
-    let cat = document.getElementById('pCat').value;
-    if(!name || !sp) return;
-    inventory.push({id: Date.now(), name, sp, stock, cat, img:""});
-    localStorage.setItem('eak_os_inv', JSON.stringify(inventory));
-    renderAdmin(); renderItems();
+function completeOrder(id) {
+    let o = orders.find(ord => ord.id === id);
+    if(o && o.status === 'PENDING') {
+        o.items.forEach(item => {
+            let p = products.find(prod => prod.id === item.id);
+            if(p) p.stock = Math.max(0, p.stock - item.qty);
+        });
+        o.status = 'DONE';
+        localStorage.setItem('eak_prod', JSON.stringify(products));
+        localStorage.setItem('eak_orders', JSON.stringify(orders));
+        renderOrders(); renderProducts();
+    }
 }
 
-function placeOrder() {
-    let name = document.getElementById('cName').value;
-    if(!name || cart.length === 0) return alert("नाम और सामान चेक करें!");
-    
-    let msg = `*NEW ORDER - EAKANSHU PRO*%0A--------------------------%0A*Name:* ${name}%0A*Distance:* ${userDistance} KM%0A--------------------------%0A`;
-    cart.forEach(i => msg += `${i.name} x ${i.qty} = ₹${i.sp * i.qty}%0A`);
-    msg += `--------------------------%0A*Total:* ₹${document.getElementById('grandTotal').innerText}`;
-    
-    window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`);
+function showAdminTab(tab) {
+    document.getElementById('admin-stock').classList.toggle('hidden', tab !== 'stock');
+    document.getElementById('admin-reports').classList.toggle('hidden', tab !== 'reports');
 }
 
-initLocation();
-renderItems();
+renderProducts();
 </script>
 </body>
 </html>
